@@ -426,6 +426,25 @@ blockquote p {
 	color: #545a57;
 }
 
+.footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.65rem 1.25rem;
+}
+
+.footer-links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.footer-links svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
 @media (max-width: 720px) {
 	.site-header {
 		position: static;

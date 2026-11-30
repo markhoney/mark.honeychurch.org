@@ -21,18 +21,18 @@ const sharedSchema = z
 
 const blog = defineCollection({
 	loader: glob({
-		pattern: '**/*.{md,mdx}',
+		pattern: '**/*.mdx',
 		base: './src/content/blog',
-		generateId: ({entry}) => entry.replaceAll('\\', '/').replace(/\.(?:md|mdx)$/, ''),
+		generateId: ({entry}) => entry.replaceAll('\\', '/').replace(/\.mdx$/, ''),
 	}),
 	schema: sharedSchema,
 });
 
 const pages = defineCollection({
 	loader: glob({
-		pattern: '**/*.{md,mdx}',
+		pattern: '**/*.mdx',
 		base: './src/content/pages',
-		generateId: ({entry}) => entry.replaceAll('\\', '/').replace(/\.(?:md|mdx)$/, ''),
+		generateId: ({entry}) => entry.replaceAll('\\', '/').replace(/\.mdx$/, ''),
 	}),
 	schema: sharedSchema,
 });

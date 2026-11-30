@@ -32,3 +32,5 @@ lfs
 
 .cache
 .temp
+
+.env

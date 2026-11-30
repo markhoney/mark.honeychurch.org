@@ -2,7 +2,7 @@
 
 The personal website of Mark Honeychurch, built with [Astro](https://astro.build/), interactive [Vue 3](https://vuejs.org/) islands, and managed with [Sveltia CMS](https://github.com/sveltia/sveltia-cms).
 
-Blog posts live as flat Markdown files in `src/content/blog/`. Standalone pages retain a structured hierarchy in `src/content/pages/`. Astro reads both through content collections, while static assets live in `public/`.
+Blog posts live as flat MDX files in `src/content/blog/`. Standalone pages retain a structured hierarchy of MDX files in `src/content/pages/`. Astro reads both through content collections, while static assets live in `public/`.
 
 ## Development
 

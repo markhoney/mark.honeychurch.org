@@ -42,42 +42,6 @@ collections:
     media_folder: /src/assets/content/blog
     public_folder: ../../assets/content/blog
     create: true
-    extension: md
-    format: frontmatter
-    path: '{{slug}}'
-    slug: '{{slug}}'
-    fields:
-      - {label: Title, name: title, widget: string}
-      - {label: Slug, name: slug, widget: string}
-      - {label: Date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false}
-      - {label: Draft, name: draft, widget: boolean, default: false, hint: 'Draft posts remain in the repository but are not built or listed.'}
-      - label: Categories
-        name: categories
-        widget: select
-        multiple: true
-        options:
-          - Alternatives
-          - Code
-          - COVID
-          - Cryptography
-          - Entertainment
-          - HowTo
-          - Life
-          - Lists
-          - Maths
-          - Projects
-          - Random
-          - Software
-        hint: The first category determines the URL section, for example Code or Random.
-      - {label: Tags, name: tags, widget: list, label_singular: Tag, required: false}
-      - {label: Body, name: body, widget: markdown}
-  - name: interactive_posts
-    label: Interactive Blog Posts
-    label_singular: Interactive Blog Post
-    folder: src/content/blog
-    media_folder: /src/assets/content/blog
-    public_folder: ../../assets/content/blog
-    create: true
     extension: mdx
     format: frontmatter
     path: '{{slug}}'
@@ -120,30 +84,13 @@ collections:
     nested:
       depth: 5
     create: true
-    extension: md
-    format: frontmatter
-    path: '{{slug}}/index'
-    slug: '{{slug}}'
-    fields:
-      - {label: Title, name: title, widget: string, required: false}
-      - {label: Description, name: description, widget: string, required: false}
-      - {label: Body, name: body, widget: markdown}
-
-  - name: interactive_pages
-    label: Interactive Pages
-    label_singular: Interactive Page
-    folder: src/content/pages
-    media_folder: /src/assets/content/pages
-    public_folder: ../../assets/content/pages
-    nested:
-      depth: 5
-    create: false
     extension: mdx
     format: frontmatter
     path: '{{slug}}/index'
     slug: '{{slug}}'
     fields:
       - {label: Title, name: title, widget: string, required: false}
+      - {label: Description, name: description, widget: string, required: false}
       - label: Body
         name: body
         widget: markdown

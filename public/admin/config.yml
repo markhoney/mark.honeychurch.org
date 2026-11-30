@@ -2,6 +2,7 @@ backend:
   name: github
   repo: markhoney/mark.honeychurch.org
   branch: master
+  auth_methods: [token]
 
 site_url: https://mark.honeychurch.org
 display_url: https://mark.honeychurch.org

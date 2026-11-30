@@ -41,6 +41,6 @@ Files intended for direct download live under `public/downloads/`, grouped by pr
 
 ## Content management
 
-Sveltia CMS is available at `/admin/`. Its configuration is in `public/admin/config.yml` and exposes separate Blog Posts and Pages collections. Example paths are documented in the CMS editor hints so new content follows the same topic-relative convention.
+Sveltia CMS is available at `/admin/`. Its configuration is in `public/admin/config.yml` and exposes separate Blog Posts and Pages collections. Example paths are documented in the CMS editor hints so new content follows the same topic-relative convention. Because the site is hosted on GitHub Pages, sign in with a GitHub personal access token; GitHub OAuth would require a separately deployed OAuth client.
 
 GitHub Actions builds `master` and publishes `dist/` through GitHub Pages.

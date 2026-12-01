@@ -37,7 +37,7 @@ Use topic-relative paths in content:
 
 `CodeFile` displays other source formats. Language highlighting is inferred from the file extension, but the optional `lang`, `name`, and `open` props can override the default display.
 
-Files intended for direct download live under `public/downloads/`, grouped by project. For example, the divider download is stored at `public/downloads/divider/` and linked publicly through `/downloads/divider/`.
+Files intended for direct download live under `public/media/downloads/`, grouped by project. For example, the divider download is stored at `public/media/downloads/divider/` and linked publicly through `/media/downloads/divider/`.
 
 ## Content management
 

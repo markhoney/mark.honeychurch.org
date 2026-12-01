@@ -8,16 +8,16 @@ site_url: https://mark.honeychurch.org
 display_url: https://mark.honeychurch.org
 logo:
   src: /media/images/icons/android-chrome-192x192.png
-media_folder: public/media/uploads
-public_folder: /media/uploads
+media_folder: public/media/images/uploads
+public_folder: /media/images/uploads
 publish_mode: editorial_workflow
 
 asset_collections:
   - name: audio
     label: Audio
     icon: audio_file
-    media_folder: /public/audio
-    public_folder: /audio
+    media_folder: /public/media/audio
+    public_folder: /media/audio
   - name: video
     label: Video
     icon: video_file
@@ -26,13 +26,13 @@ asset_collections:
   - name: documents
     label: Documents
     icon: description
-    media_folder: /public/docs
-    public_folder: /docs
+    media_folder: /public/media/documents
+    public_folder: /media/documents
   - name: downloads
     label: Downloads
     icon: package_2
-    media_folder: /public/downloads
-    public_folder: /downloads
+    media_folder: /public/media/downloads
+    public_folder: /media/downloads
 
 collections:
   - name: posts

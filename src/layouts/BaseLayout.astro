@@ -14,6 +14,7 @@ interface Props {
 	modifiedTime?: Date;
 	categories?: string[];
 	tags?: string[];
+	noindex?: boolean;
 }
 
 const {
@@ -26,6 +27,7 @@ const {
 	modifiedTime,
 	categories = [],
 	tags = [],
+	noindex = false,
 } = Astro.props;
 const fullTitle = title === 'Mark Honeychurch' ? title : `${title} | Mark Honeychurch`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -94,6 +96,7 @@ const structuredData = {
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
+		{noindex && <meta name="robots" content="noindex,follow" />}
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalUrl} />
 		<meta property="og:type" content={type} />

@@ -9,23 +9,38 @@ const {pathname} = Astro.url;
 	<nav aria-label="Main navigation">
 		<ul>
 			{
-				navigation.map(item => (
+				navigation.map(item => {
+					const isExact = pathname === item.href;
+					const isSection = item.href !== '/' && pathname.startsWith(item.href);
+					const menuId = `${item.label.toLowerCase()}-menu`;
+					return (
 					<li class:list={{dropdown: 'children' in item}}>
 						<a
 							href={item.href}
-							aria-current={pathname === item.href ? 'page' : undefined}
+							aria-current={isExact ? 'page' : isSection ? 'true' : undefined}
 						>
 							{item.label}
 						</a>
 						{'children' in item && (
-							<ul class="dropdown-menu">
-								{item.children.map(child => (
-									<li><a href={child.href}>{child.label}</a></li>
-								))}
-							</ul>
+							<>
+								<button
+									class="dropdown-toggle"
+									type="button"
+									aria-expanded="false"
+									aria-controls={menuId}
+									aria-label={`Toggle ${item.label} menu`}
+								>
+									<span class="dropdown-arrow" aria-hidden="true"></span>
+								</button>
+								<ul id={menuId} class="dropdown-menu">
+									{item.children.map(child => (
+										<li><a href={child.href}>{child.label}</a></li>
+									))}
+								</ul>
+							</>
 						)}
 					</li>
-				))
+				)})
 			}
 		</ul>
 	</nav>
@@ -37,3 +52,43 @@ const {pathname} = Astro.url;
 		}}
 	/>
 </header>
+
+<script>
+	const dropdowns = document.querySelectorAll<HTMLElement>('.dropdown');
+
+	function closeDropdown(dropdown: HTMLElement) {
+		dropdown.classList.remove('is-open');
+		dropdown.querySelector('button')?.setAttribute('aria-expanded', 'false');
+	}
+
+	for (const dropdown of dropdowns) {
+		const button = dropdown.querySelector<HTMLButtonElement>('.dropdown-toggle');
+		if (!button) continue;
+
+		button.addEventListener('click', () => {
+			const isOpen = dropdown.classList.toggle('is-open');
+			button.setAttribute('aria-expanded', String(isOpen));
+		});
+
+		dropdown.addEventListener('keydown', event => {
+			if (event.key === 'Escape') {
+				closeDropdown(dropdown);
+				button.focus();
+			}
+		});
+
+		dropdown.addEventListener('focusout', () => {
+			requestAnimationFrame(() => {
+				if (!dropdown.contains(document.activeElement)) closeDropdown(dropdown);
+			});
+		});
+	}
+
+	document.addEventListener('click', event => {
+		for (const dropdown of dropdowns) {
+			if (event.target instanceof Node && !dropdown.contains(event.target)) {
+				closeDropdown(dropdown);
+			}
+		}
+	});
+</script>

@@ -35,6 +35,31 @@ a:hover {
 	text-decoration: underline;
 }
 
+:is(a, button, input, textarea, select, summary):focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+}
+
+.skip-link {
+	position: fixed;
+	z-index: 100;
+	top: 0.5rem;
+	left: 0.5rem;
+	padding: 0.65rem 1rem;
+	transform: translateY(-160%);
+	background: var(--paper);
+	color: var(--text);
+	box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+}
+
+.skip-link:focus {
+	transform: translateY(0);
+}
+
+.main-content:focus {
+	outline: 0;
+}
+
 .site-header {
 	position: fixed;
 	z-index: 20;
@@ -80,6 +105,33 @@ a:hover {
 	position: relative;
 }
 
+.dropdown-toggle {
+	display: inline-flex;
+	width: 1.75rem;
+	min-height: 1.75rem;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--text);
+	font: inherit;
+	cursor: pointer;
+}
+
+.dropdown-arrow {
+	width: 0;
+	height: 0;
+	border-right: 0.3rem solid transparent;
+	border-left: 0.3rem solid transparent;
+	border-top: 0.4rem solid currentColor;
+	transition: transform 120ms ease;
+}
+
+.dropdown.is-open .dropdown-arrow {
+	transform: rotate(180deg);
+}
+
 .site-header nav a {
 	color: var(--text);
 }
@@ -96,8 +148,7 @@ a:hover {
 	box-shadow: 0 4px 10px rgb(0 0 0 / 15%);
 }
 
-.dropdown:hover .dropdown-menu,
-.dropdown:focus-within .dropdown-menu {
+.dropdown.is-open .dropdown-menu {
 	display: block;
 }
 

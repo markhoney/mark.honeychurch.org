@@ -11,7 +11,9 @@ const sharedSchema = z
 	.object({
 		title: z.string().optional(),
 		description: z.string().optional(),
+		image: z.string().optional(),
 		date: z.coerce.date().optional(),
+		updated: z.coerce.date().optional(),
 		draft: z.boolean().default(false),
 		slug: z.union([z.string(), z.number()]).optional(),
 		categories: stringList,

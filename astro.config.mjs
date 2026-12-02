@@ -52,7 +52,7 @@ export default defineConfig({
 			}],
 		}),
 		favicons({
-			input: 'public/media/images/icons/android-chrome-512x512.png',
+			input: 'src/assets/site-icon.png',
 			name: 'Mark Honeychurch',
 			short_name: 'Mark',
 			background: '#ffffff',
@@ -60,7 +60,7 @@ export default defineConfig({
 			manifest: {
 				start_url: '/',
 				display: 'standalone',
-				description: 'Coder, Tinkerer, Humanist',
+				description: 'Coder, Skeptic, Humanist',
 			},
 		}),
 	],

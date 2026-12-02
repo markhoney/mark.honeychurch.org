@@ -1,45 +1,92 @@
 ---
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import socialCard from '../assets/social-card.png';
 import '../styles/global.css';
 
 interface Props {
 	title?: string;
 	description?: string;
 	image?: string;
+	imageAlt?: string;
 	type?: 'website' | 'article';
 	publishedTime?: Date;
+	modifiedTime?: Date;
+	categories?: string[];
+	tags?: string[];
 }
 
 const {
 	title = 'Mark Honeychurch',
-	description = 'Coder, Tinkerer, Humanist',
-	image = '/media/images/icons/android-chrome-512x512.png',
+	description = 'Coder, Skeptic, Humanist',
+	image = socialCard.src,
+	imageAlt = 'Mark Honeychurch — Coder, Skeptic, Humanist',
 	type = 'website',
 	publishedTime,
+	modifiedTime,
+	categories = [],
+	tags = [],
 } = Astro.props;
 const fullTitle = title === 'Mark Honeychurch' ? title : `${title} | Mark Honeychurch`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
-const structuredData = type === 'article' ? {
+const isDefaultImage = image === socialCard.src;
+const person = {
+	'@type': 'Person',
+	name: 'Mark Honeychurch',
+	url: Astro.site?.href,
+	sameAs: [
+		'https://www.linkedin.com/in/markhoneychurch',
+		'https://github.com/markhoney',
+		'https://twitter.com/markhoney',
+		'https://fb.me/mark.honeychurch',
+	],
+};
+const structuredData = {
 	'@context': 'https://schema.org',
-	'@type': 'BlogPosting',
-	headline: title,
-	description,
-	url: canonicalUrl,
-	image: imageUrl,
-	datePublished: publishedTime?.toISOString(),
-	author: {
-		'@type': 'Person',
-		name: 'Mark Honeychurch',
-		url: Astro.site?.href,
-	},
-	publisher: {
-		'@type': 'Person',
-		name: 'Mark Honeychurch',
-	},
-	mainEntityOfPage: canonicalUrl,
-} : undefined;
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': `${Astro.site}#website`,
+			url: Astro.site?.href,
+			name: 'Mark Honeychurch',
+			description: 'Coder, Skeptic, Humanist',
+			inLanguage: 'en-NZ',
+			publisher: person,
+		},
+		type === 'article'
+			? {
+				'@type': 'BlogPosting',
+				'@id': `${canonicalUrl}#article`,
+				headline: title,
+				description,
+				url: canonicalUrl,
+				image: imageUrl,
+				datePublished: publishedTime?.toISOString(),
+				dateModified: (modifiedTime ?? publishedTime)?.toISOString(),
+				articleSection: categories[0],
+				keywords: tags,
+				author: person,
+				publisher: person,
+				inLanguage: 'en-NZ',
+				mainEntityOfPage: {
+					'@type': 'WebPage',
+					'@id': canonicalUrl,
+				},
+			}
+			: {
+				'@type': 'WebPage',
+				'@id': canonicalUrl,
+				url: canonicalUrl,
+				name: fullTitle,
+				description,
+				image: imageUrl,
+				isPartOf: {'@id': `${Astro.site}#website`},
+				author: person,
+				inLanguage: 'en-NZ',
+			},
+	],
+};
 ---
 
 <!doctype html>
@@ -56,20 +103,28 @@ const structuredData = type === 'article' ? {
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:image" content={imageUrl} />
-		<meta property="og:image:alt" content={title} />
+		<meta property="og:image:alt" content={imageAlt} />
+		{isDefaultImage && <meta property="og:image:width" content="1200" />}
+		{isDefaultImage && <meta property="og:image:height" content="630" />}
+		{isDefaultImage && <meta property="og:image:type" content="image/png" />}
+		{type === 'article' && categories[0] && <meta property="article:section" content={categories[0]} />}
 		{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+		{modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+		{type === 'article' && tags.map(tag => <meta property="article:tag" content={tag} />)}
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={fullTitle} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={imageUrl} />
-		{structuredData && (
-			<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-		)}
+		<meta name="twitter:image:alt" content={imageAlt} />
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 		<title>{fullTitle}</title>
 	</head>
 	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
 		<SiteHeader />
-		<slot />
+		<div id="main-content" class="main-content" tabindex="-1">
+			<slot />
+		</div>
 		<SiteFooter />
 		<script>
 			for (const tabs of document.querySelectorAll<HTMLElement>('.tabs')) {

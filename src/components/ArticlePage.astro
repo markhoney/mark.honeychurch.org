@@ -8,7 +8,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MediaList from './MediaList.astro';
 import TaxonomyIndex from './TaxonomyIndex.astro';
 import type {ContentEntry} from '../lib/content';
-import {articleDescription, formatDate, pagePath} from '../lib/content';
+import {
+	articleDescription,
+	formatDate,
+	pagePath,
+	taxonomySlug,
+} from '../lib/content';
 
 interface Props {
 	entry: ContentEntry;
@@ -24,8 +29,13 @@ const title = entry.data.title ?? 'Mark Honeychurch';
 <BaseLayout
 	title={title}
 	description={articleDescription(entry)}
+	image={entry.data.image}
+	imageAlt={entry.data.title}
 	type={isPost ? 'article' : 'website'}
 	publishedTime={entry.data.date}
+	modifiedTime={entry.data.updated}
+	categories={entry.data.categories}
+	tags={entry.data.tags}
 >
 	<main class:list={['page', 'page-card', {'is-post': isPost}]}>
 		{isPost && <div class="post-banner" aria-hidden="true"></div>}
@@ -42,7 +52,17 @@ const title = entry.data.title ?? 'Mark Honeychurch';
 				{
 					(entry.data.categories.length > 0 || entry.data.tags.length > 0) && (
 						<p class="taxonomy">
-							{[...entry.data.categories, ...entry.data.tags].join(' · ')}
+							{
+								[...entry.data.categories, ...entry.data.tags].map((value, index) => {
+									const type = index < entry.data.categories.length ? 'category' : 'tag';
+									return (
+										<>
+											{index > 0 && ' · '}
+											<a href={`/blog/${type}/${taxonomySlug(value)}/`}>{value}</a>
+										</>
+									);
+								})
+							}
 						</p>
 					)
 				}

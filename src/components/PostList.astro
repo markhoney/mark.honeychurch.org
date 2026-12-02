@@ -1,6 +1,11 @@
 ---
 import type {BlogEntry} from '../lib/content';
-import {articleDescription, formatDate, pagePath} from '../lib/content';
+import {
+	articleDescription,
+	formatDate,
+	pagePath,
+	taxonomySlug,
+} from '../lib/content';
 
 interface Props {
 	entries: BlogEntry[];
@@ -21,10 +26,24 @@ const {entries, showDates = true, showTaxonomy = true} = Astro.props;
 						{formatDate(entry.data.date)}
 					</time>
 				)}
-				{showTaxonomy && entry.data.categories.length > 0 && (
+				{showTaxonomy && (entry.data.categories.length > 0 || entry.data.tags.length > 0) && (
 					<p class="taxonomy">
-						{entry.data.categories.join(', ')}
-						{entry.data.tags.length > 0 && ` · ${entry.data.tags.join(', ')}`}
+						{
+							entry.data.categories.map((category, index) => (
+								<>
+									{index > 0 && ', '}
+									<a href={`/blog/category/${taxonomySlug(category)}/`}>{category}</a>
+								</>
+							))
+						}
+						{
+							entry.data.tags.map(tag => (
+								<>
+									{' · '}
+									<a href={`/blog/tag/${taxonomySlug(tag)}/`}>{tag}</a>
+								</>
+							))
+						}
 					</p>
 				)}
 				<p>{articleDescription(entry)}</p>

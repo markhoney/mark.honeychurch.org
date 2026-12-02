@@ -6,14 +6,19 @@ export type BlogEntry = CollectionEntry<'blog'>;
 export type ContentEntry = PageEntry | BlogEntry;
 
 let publishedEntriesPromise: Promise<BlogEntry[]> | undefined;
+let publishedPagesPromise: Promise<PageEntry[]> | undefined;
 
 export async function pageEntries(): Promise<PageEntry[]> {
-	return getCollection('pages');
+	publishedPagesPromise ??= getCollection('pages').then(entries =>
+		entries.filter(entry => !entry.data.draft),
+	);
+	return publishedPagesPromise;
 }
 
 export async function requiredPage(id: string): Promise<PageEntry> {
 	const entry = await getEntry('pages', id);
 	if (!entry) throw new Error(`Page entry "${id}" was not found`);
+	if (entry.data.draft) throw new Error(`Page entry "${id}" is a draft`);
 	return entry;
 }
 

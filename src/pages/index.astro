@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import {publishedBlogArticles} from '../lib/content';
+import siteIcon from '../assets/site-icon.png';
 
 const recent = (await publishedBlogArticles()).slice(0, 16);
 ---
@@ -10,7 +11,7 @@ const recent = (await publishedBlogArticles()).slice(0, 16);
 	<main class="home page-card" aria-labelledby="main-title">
 		<header class="hero">
 			<img
-				src="/media/images/icons/android-chrome-512x512.png"
+				src={siteIcon.src}
 				alt=""
 				class="hero-logo"
 				width="192"

@@ -7,7 +7,7 @@ backend:
 site_url: https://mark.honeychurch.org
 display_url: https://mark.honeychurch.org
 logo:
-  src: /media/images/icons/android-chrome-192x192.png
+  src: /android-chrome-192x192.png
 media_folder: public/media/images/uploads
 public_folder: /media/images/uploads
 publish_mode: editorial_workflow
@@ -50,6 +50,9 @@ collections:
       - {label: Title, name: title, widget: string}
       - {label: Slug, name: slug, widget: string}
       - {label: Date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false}
+      - {label: Updated, name: updated, widget: datetime, required: false, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false}
+      - {label: Description, name: description, widget: text, required: false, hint: 'Used for search engines, RSS, and social previews.'}
+      - {label: Social image, name: image, widget: image, required: false, media_folder: public/media/images/uploads, public_folder: /media/images/uploads}
       - {label: Draft, name: draft, widget: boolean, default: false, hint: 'Draft posts remain in the repository but are not built or listed.'}
       - label: Categories
         name: categories
@@ -90,7 +93,10 @@ collections:
     slug: '{{slug}}'
     fields:
       - {label: Title, name: title, widget: string, required: false}
-      - {label: Description, name: description, widget: string, required: false}
+      - {label: Description, name: description, widget: text, required: false}
+      - {label: Social image, name: image, widget: image, required: false, media_folder: public/media/images/uploads, public_folder: /media/images/uploads}
+      - {label: Updated, name: updated, widget: datetime, required: false, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false}
+      - {label: Draft, name: draft, widget: boolean, default: false, hint: 'Draft pages remain in the repository but are not built.'}
       - label: Body
         name: body
         widget: markdown
